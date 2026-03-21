@@ -1,7 +1,13 @@
-export const API_BASE_URL = "http://192.168.0.15:8000";
+const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+const clientApiKey = process.env.EXPO_PUBLIC_X_API_KEY;
 
-// Safe to expose in mobile apps
-export const STRIPE_PUBLISHABLE_KEY = "pk_test_xxxxxxxxxxxxxxxxx";
+if (!apiUrl) {
+  throw new Error("Missing EXPO_PUBLIC_API_URL environment variable.");
+}
 
-// App metadata
-export const APP_NAME = "OTP Mobile";
+if (!clientApiKey) {
+  throw new Error("Missing EXPO_PUBLIC_X_API_KEY environment variable.");
+}
+
+export const API_URL = apiUrl;
+export const CLIENT_API_KEY = clientApiKey;
